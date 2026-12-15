@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بۆ تاقانەی دڵم ❤️</title>
+    <!-- Tailwind CSS بۆ دیزاینی مۆدێرن و گونجاو بۆ مۆبایل -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- فۆنتی کوردی جوان و ڕەوان (Vazirmatn & Noto Naskh Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ڕێکخستنی گشتی و فۆنتەکان */
+        :root {
+            --rose-glow: rgba(244, 63, 94, 0.5);
+            --gold-glow: rgba(251, 191, 36, 0.35);
+            --glass-bg: rgba(24, 12, 26, 0.65);
+            --glass-border: rgba(255, 182, 193, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Vazirmatn', 'Noto Naskh Arabic', sans-serif;
+            background: radial-gradient(ellipse at top, #2a0e24 0%, #140715 55%, #07030a 100%);
+            color: #fff1f2;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* کانڤاسی پاشبنەما بۆ ئەستێرە و گەڵای گوڵ */
+        #romanticCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ڕووناکی نەرمی پاشبنەما */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 320px;
+            height: 320px;
+            background: rgba(225, 29, 72, 0.25);
+            top: -80px;
+            right: -60px;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: rgba(190, 24, 93, 0.22);
+            bottom: -100px;
+            left: -80px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, 35px) scale(1.12); }
+        }
+
+        /* کارتی شوشەیی سەرەکی (Glassmorphism) */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75),
+                        0 0 35px rgba(244, 63, 94, 0.18),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* لێدانی دڵی درەوشاوە */
+        .beating-heart {
+            display: inline-block;
+            animation: heartbeat 1.4s infinite ease-in-out;
+            filter: drop-shadow(0 0 20px rgba(244, 63, 94, 0.85));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.18); }
+            28% { transform: scale(1.04); }
+            42% { transform: scale(1.22); }
+            70% { transform: scale(1); }
+        }
+
+        /* زەرفی نامەی سەرەتا */
+        .envelope-glow {
+            box-shadow: 0 0 40px rgba(244, 63, 94, 0.35), inset 0 0 20px rgba(255, 228, 230, 0.15);
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 25px rgba(244, 63, 94, 0.3); }
+            100% { box-shadow: 0 0 50px rgba(244, 63, 94, 0.65); }
+        }
+
+        /* دوگمەی ڕۆمانسی سەرەکی */
+        .btn-romantic {
+            background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+            box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-romantic:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 30px -5px rgba(244, 63, 94, 0.75);
+        }
+
+        .btn-romantic:active {
+            transform: scale(0.97);
+        }
+
+        /* تیشکی سەر دوگمە */
+        .btn-romantic::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.25);
+            transform: rotate(25deg);
+            transition: all 0.6s ease;
+        }
+
+        .btn-romantic:hover::after {
+            left: 130%;
+        }
+
+        /* نیشاندەری نووسین (Cursor) */
+        .typing-cursor::after {
+            content: '|';
+            color: #fb7185;
+            animation: blink 0.8s infinite;
+            margin-right: 3px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* دەرکەوتنی نەرم */
+        .fade-slide-up {
+            animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* چوارچێوەی بەڵێننامەی خۆشەویستی */
+        .certificate-border {
+            background: linear-gradient(145deg, rgba(255, 228, 230, 0.08), rgba(251, 191, 36, 0.06));
+            border: 1.5px solid rgba(251, 191, 36, 0.4);
+            box-shadow: inset 0 0 25px rgba(244, 63, 94, 0.15);
+        }
+
+        /* دڵە فڕیوەکان لە کاتی کلیک */
+        .floating-burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUpAndFade 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes floatUpAndFade {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+            }
+            50% {
+                opacity: 0.95;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
+            }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6">
+
+    <!-- پاشبنەمای ئەستێرە و گەڵای گوڵ -->
+    <canvas id="romanticCanvas"></canvas>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <!-- دوگمەی کۆنترۆڵی مۆسیقای هێمن -->
+    <button id="musicToggle" onclick="toggleAudio()" aria-label="دەنگ"
+        class="fixed top-4 left-4 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-rose-950/60 border border-rose-400/30 text-rose-200 text-xs sm:text-sm backdrop-blur-md hover:bg-rose-900/70 transition shadow-lg">
+        <span id="musicIcon">🔇</span>
+        <span id="musicLabel" class="hidden sm:inline">مۆسیقا</span>
+    </button>
+
+    <!-- کۆنتێنەری سەرەکی -->
+    <main class="w-full max-w-lg mx-auto relative z-10">
+
+        <!-- قۆناغی ١: زەرفی نامەی داخراو -->
+        <section id="step1" class="glass-card p-7 sm:p-10 text-center fade-slide-up">
+            <div class="mb-6 flex justify-center">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-rose-600/30 to-pink-400/20 border border-rose-300/30 flex items-center justify-center envelope-glow">
+                    <!-- ئایکۆنی زەرف و دڵی SVG -->
+                    <svg class="w-14 h-14 sm:w-16 sm:h-16 text-rose-400 beating-heart" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-rose-500/20 text-rose-200 border border-rose-400/25 mb-4">
+                تایبەت بە خۆشەویستترین کەسی ژیانم ✨
+            </span>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-rose-200 via-pink-100 to-amber-200 leading-relaxed mb-3">
+                نامەیەک لە قووڵایی دڵمەوە بۆ تۆ...
+            </h1>
+
+            <p class="text-rose-200/80 text-sm sm:text-base leading-relaxed mb-8">
+                دەزانم دڵت لێم شکاوە، بەڵام هەموو وشەیەکی ئەم نامەیە لە ناخی دڵێکەوە هاتووە کە بێ تۆ لێدانەکانی دەوەستن.
+            </p>
+
+            <button onclick="openLetter()" class="btn-romantic w-full sm:w-auto px-8 py-4 rounded-2xl text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer">
+                کردنەوەی نامەکە ❤️
+            </button>
+        </section>
+
+        <!-- قۆناغی ٢ و ٣: ناوەڕۆکی نامەی ئاشتبوونەوە -->
+        <section id="step2" class="glass-card p-6 sm:p-9 hidden">
+            <!-- سەرپەڕەی نامە -->
+            <div class="flex items-center justify-between border-b border-rose-300/15 pb-4 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl beating-heart">💖</span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-rose-100">بۆ تاقانەکەم</h2>
+                        <p class="text-xs text-rose-300/70">لە دڵێکی پەشیمان و ئاشقەوە</p>
+                    </div>
+                </div>
+                <span class="text-xs text-amber-200/80 bg-amber-500/10 border border-amber-400/25 px-2.5 py-1 rounded-full">
+                    بمبوورە ئازیزم
+                </span>
+            </div>
+
+            <!-- شوێنی دەرکەوتنی نووسینەکە بە شێوەی Typewriter -->
+            <div id="letterContainer" class="min-h-[210px] sm:min-h-[230px] text-rose-50/95 text-base sm:text-lg leading-loose font-normal space-y-4 text-right">
+                <p id="typedText" class="typing-cursor whitespace-pre-line"></p>
+            </div>
+
+            <!-- دوگمەی خێراکردنی نووسین ئەگەر بەکارهێنەر بیەوێت -->
+            <div id="skipWrapper" class="mt-3 text-left">
+                <button onclick="finishTypingImmediately()" class="text-xs text-rose-300/60 hover:text-rose-200 underline transition">
+                    خوێندنەوەی تەواوی نامەکە &larr;
+                </button>
+            </div>
+
+            <!-- قۆناغی ٣: دوگمەکانی بڕیاردان و ئاشتبوونەوە -->
+            <div id="forgivenessActions" class="hidden mt-8 pt-6 border-t border-rose-300/15 fade-slide-up">
+                <p class="text-center text-sm sm:text-base text-amber-200/90 font-medium mb-5">
+                    ئایا دڵە جوانەکەت لێم خۆش دەبێت؟ 🥺🌹
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[110px] sm:min-h-[65px]">
+                    <!-- دوگمەی ئاشتبوونەوە -->
+                    <button id="forgiveBtn" onclick="acceptForgiveness(event)"
+                        class="btn-romantic w-full sm:w-auto px-7 py-3.5 rounded-2xl text-white font-bold text-base sm:text-lg shadow-xl z-20 cursor-pointer">
+                        لێت خۆش بووم ❤️
+                    </button>
+
+                    <!-- دوگمە نازدارەکە کە ڕادەکات یان دەگۆڕێت -->
+                    <button id="dodgeBtn" onclick="handleDodgeInteraction(event)" onmouseover="handleDodgeHover(event)"
+                        class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-rose-950/70 hover:bg-rose-900/80 border border-rose-400/30 text-rose-200 text-sm sm:text-base font-medium transition-all duration-300 cursor-pointer z-10">
+                        هێشتا دڵم لێت شکاوە 🥺
+                    </button>
+                </div>
+
+                <!-- پەیامی نازداری ژێر دوگمەکە -->
+                <p id="pleaMessage" class="text-center text-xs sm:text-sm text-rose-300 mt-4 min-h-[20px] transition-all duration-300"></p>
+            </div>
+        </section>
+
+        <!-- قۆناغی ٤: ئاهەنگی ئاشتبوونەوە و بەڵێننامەی خۆشەویستی -->
+        <section id="step4" class="glass-card p-6 sm:p-9 text-center hidden">
+            <div class="mb-4">
+                <span class="text-5xl sm:text-6xl inline-block beating-heart">💞</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-rose-200 to-pink-200 mb-2">
+                سوپاس کە دووبارە ژیانت پێ بەخشیمەوە!
+            </h2>
+            <p class="text-rose-200/85 text-sm sm:text-base mb-6">
+                ئەمڕۆ خۆشترین ڕۆژی ژیانمە، چونکە دڵە جوانەکەت لێم خۆش بوو.
+            </p>
+
+            <!-- کارتی بەڵێننامەی خۆشەویستی -->
+            <div class="certificate-border rounded-2xl p-5 sm:p-6 mb-6 text-right relative overflow-hidden">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold tracking-wider text-amber-300 uppercase">✦ بەڵێننامەی خۆشەویستی ✦</span>
+                    <span class="text-lg">💍</span>
+                </div>
+
+                <p class="text-rose-100/95 text-sm sm:text-base leading-relaxed mb-4">
+                    بەڵێن بێت لەم چرکەیەوە بەدواوە، هەموو هەوڵم تەنها بۆ دڵخۆشکردن و پاراستنی زەردەخەنەی سەر لێوەکانت بێت. هەرگیز ڕێگە نەدەم فرمێسک بێتە چاوەکانت، و هەمیشە پشت و پەنا و ئاشقی هەمیشەییت بم.
+                </p>
+
+                <div class="pt-3 border-t border-amber-300/20 flex items-center justify-between text-xs sm:text-sm">
+                    <span class="text-amber-200 font-semibold">خۆشم دەوێیت زیاتر لە هەموو شتێک ✨</span>
+                    <span class="text-rose-300 font-bold">بۆ هەمیشە ❤️</span>
+                </div>
+            </div>
+
+            <!-- دوگمەی ناردنی ماچ و باوەش -->
+            <button onclick="sendHugAndKiss(event)"
+                class="btn-romantic w-full sm:w-auto px-8 py-4 rounded-2xl text-white font-bold text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2 mx-auto">
+                <span>ناردنی ماچ و باوەش 💕</span>
+            </button>
+
+            <p id="hugCounterText" class="text-xs text-rose-300/80 mt-3">
+                کرتە بکە بۆ ناردنی خۆشەویستی بێسنوور ✨
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        // ==========================================
+        // ١. دەقی نامەی ئاشقانە و ئاشتبوونەوە بە کوردی
+        // ==========================================
+        const apologyMessage = `بمبوورە ئازیزەکەم، هەرگیز نەمویستووە دڵت بشکێنم یان ببمە هۆی ئازاردانی ڕۆحە جوانەکەت...
+
+تۆ هەموو ژیان و ئارامی منیت، بێ تۆ هیچ شتێک لەم دونیایەدا مانای نییە. کاتێک تۆ لێم تووڕەیت، دونیا لە بەرچاوم تاریک دەبێت و هەست دەکەم هەموو شتێکم لەدەست داوە.
+
+زۆر پەشیمانم لەوەی دڵتم ڕەنجاند. بەڵێنت پێ دەدەم هەموو شتێک چاک بکەمەوە و بە خۆشەویستییەکی زیاترەوە قەرەبووی بکەمەوە، چونکە تۆ تاقانەی دڵی منیت ❤️`;
+
+        let charIndex = 0;
+        let typingTimeout = null;
+        let isTypingComplete = false;
+
+        // ==========================================
+        // ٢. سیستەمی مۆسیقای هێمن بە Web Audio API
+        // ==========================================
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyInterval = null;
+
+        // نۆتە مۆسیقییە هێمن و ڕۆمانسییەکان (F Major / D Minor Pentatonic)
+        const romanticNotes = [
+            293.66, // D4
+            349.23, // F4
+            440.00, // A4
+            523.25, // C5
+            587.33, // D5
+            523.25, // C5
+            440.00, // A4
+            392.00, // G4
+            349.23, // F4
+            329.63, // E4
+            293.66, // D4
+            440.00  // A4
+        ];
+        let noteStep = 0;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSoftNote(freq) {
+            if (!audioCtx || !isMusicPlaying) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                // دەنگێکی نەرمی وەک پیانۆ یان سندوقی مۆسیقا
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                // هێواش دەستپێکردن و کاڵبوونەوەی نەرم
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.06, now + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 2.5);
+            } catch (e) {
+                // پشتگوێخستنی هەڵەی دەنگ ئەگەر وێبگەڕ ڕێگەی نەدا
+            }
+        }
+
+        function startMelody() {
+            initAudio();
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            updateMusicUI();
+
+            playSoftNote(romanticNotes[noteStep]);
+            noteStep = (noteStep + 1) % romanticNotes.length;
+
+            melodyInterval = setInterval(() => {
+                if (isMusicPlaying) {
+                    playSoftNote(romanticNotes[noteStep]);
+                    noteStep = (noteStep + 1) % romanticNotes.length;
+                }
+            }, 1150);
+        }
+
+        function stopMelody() {
+            isMusicPlaying = false;
+            clearInterval(melodyInterval);
+            updateMusicUI();
+        }
+
+        function toggleAudio() {
+            if (isMusicPlaying) {
+                stopMelody();
+            } else {
+                startMelody();
+            }
+        }
+
+        function updateMusicUI() {
+            const icon = document.getElementById('musicIcon');
+            const label = document.getElementById('musicLabel');
+            if (isMusicPlaying) {
+                icon.textContent = '🎵';
+                label.textContent = 'مۆسیقا کاردەکات';
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'مۆسیقا';
+            }
+        }
+
+        // ==========================================
+        // ٣. گواستنەوە لە نێوان قۆناغەکانی نامەکە
+        // ==========================================
+        function openLetter() {
+            // دەستپێکردنی مۆسیقای هێمن لەگەڵ یەکەم کلیک
+            startMelody();
+            spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 16);
+
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+
+            step1.style.opacity = '0';
+            step1.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                step1.classList.add('hidden');
+                step2.classList.remove('hidden');
+                step2.classList.add('fade-slide-up');
+                startTypingLetter();
+            }, 350);
+        }
+
+        function startTypingLetter() {
+            const typedEl = document.getElementById('typedText');
+            if (charIndex < apologyMessage.length) {
+                const currentChar = apologyMessage.charAt(charIndex);
+                typedEl.textContent += currentChar;
+                charIndex++;
+
+                // وەستانی کەمێک زیاتر لە خاڵ و فاریزەدا بۆ هەستێکی سروشتیتر
+                let delay = 42;
+                if (currentChar === '.' || currentChar === '،') delay = 260;
+                if (currentChar === '\n') delay = 350;
+
+                typingTimeout = setTimeout(startTypingLetter, delay);
+            } else {
+                completeTyping();
+            }
+        }
+
+        function finishTypingImmediately() {
+            if (isTypingComplete) return;
+            clearTimeout(typingTimeout);
+            document.getElementById('typedText').textContent = apologyMessage;
+            completeTyping();
+        }
+
+        function completeTyping() {
+            isTypingComplete = true;
+            const typedEl = document.getElementById('typedText');
+            typedEl.classList.remove('typing-cursor');
+            document.getElementById('skipWrapper').classList.add('hidden');
+
+            const actions = document.getElementById('forgivenessActions');
+            actions.classList.remove('hidden');
+        }
+
+        // ==========================================
+        // ٤. یاری نازدار لەگەڵ دوگمەی (هێشتا دڵم لێت شکاوە)
+        // ==========================================
+        const sweetPleas = [
+            "دڵم بەرگەی دووریت ناگرێت 🥺",
+            "تکایە بمبوورە ئازیزم 💔",
+            "بەڵێن بێت زۆر دڵخۆشت بکەم ✨",
+            "بێ تۆ ژیانم تەواو نییە 🌹",
+            "دەزانم دڵت زۆر میهرەبانە ❤️",
+            "تەنها یەک شانس بە ئاشقەکەت بدە 🙏"
+        ];
+        let dodgeCount = 0;
+
+        function handleDodgeHover(e) {
+            // لەسەر کۆمپیوتەر کاتێک ماوس دەچێتە سەری دەجووڵێت
+            if (window.innerWidth > 640) {
+                moveAndTeaseButton();
+            }
+        }
+
+        function handleDodgeInteraction(e) {
+            e.preventDefault();
+            moveAndTeaseButton();
+        }
+
+        function moveAndTeaseButton() {
+            const dodgeBtn = document.getElementById('dodgeBtn');
+            const forgiveBtn = document.getElementById('forgiveBtn');
+            const pleaMsg = document.getElementById('pleaMessage');
+
+            // گۆڕینی دەقی دوگمە و پەیامی ژێرەوە
+            const currentPlea = sweetPleas[dodgeCount % sweetPleas.length];
+            dodgeBtn.textContent = currentPlea;
+            pleaMsg.textContent = "تکایە کلیک لە دوگمە سوورەکە بکە، دڵم چاوەڕێتە 💕";
+
+            // جووڵاندنی دوگمەکە بە شێوەیەکی نازدار لە ناو سنوورەکەدا
+            const maxOffsetX = window.innerWidth < 640 ? 45 : 95;
+            const maxOffsetY = window.innerWidth < 640 ? 25 : 40;
+            const randomX = (Math.random() - 0.5) * 2 * maxOffsetX;
+            const randomY = (Math.random() - 0.5) * 2 * maxOffsetY;
+
+            dodgeCount++;
+            const shrinkScale = Math.max(0.75, 1 - dodgeCount * 0.04);
+            dodgeBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${shrinkScale})`;
+
+            // گەورەترکردنی دوگمەی (لێت خۆش بووم) بۆ ئەوەی سەرنجڕاکێشتر بێت
+            const growScale = Math.min(1.22, 1 + dodgeCount * 0.04);
+            forgiveBtn.style.transform = `scale(${growScale})`;
+        }
+
+        // ==========================================
+        // ٥. قۆناغی کۆتایی و ئاهەنگی ئاشتبوونەوە
+        // ==========================================
+        let hugCount = 0;
+
+        function acceptForgiveness(e) {
+            const rect = e.target.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // تەقینەوەی دڵ و ئەستێرەکان
+            spawnHeartBurst(centerX, centerY, 35);
+            boostCanvasCelebration();
+
+            const step2 = document.getElementById('step2');
+            const step4 = document.getElementById('step4');
+
+            step2.style.opacity = '0';
+            step2.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                step2.classList.add('hidden');
+                step4.classList.remove('hidden');
+                step4.classList.add('fade-slide-up');
+                // دڵی زیاتر لە ناوەڕاستی شاشە
+                setTimeout(() => {
+                    spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 25);
+                }, 300);
+            }, 350);
+        }
+
+        function sendHugAndKiss(e) {
+            hugCount++;
+            const x = e.clientX || window.innerWidth / 2;
+            const y = e.clientY || window.innerHeight / 2;
+            spawnHeartBurst(x, y, 22);
+
+            const counterEl = document.getElementById('hugCounterText');
+            counterEl.innerHTML = `تائێستا <span class="text-amber-300 font-bold">${hugCount}</span> باوەش و ماچی پڕ لە خۆشەویستیت ناردووە! 💞`;
+        }
+
+        function spawnHeartBurst(originX, originY, count) {
+            const emojis = ['❤️', '💖', '💕', '🌹', '✨', '🥰', '💞'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-burst-heart';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = `${originX}px`;
+                el.style.top = `${originY}px`;
+                el.style.fontSize = `${Math.random() * 18 + 16}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 180 + 60;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 90;
+                const rot = (Math.random() - 0.5) * 90;
+
+                el.style.setProperty('--tx', `${tx}px`);
+                el.style.setProperty('--ty', `${ty}px`);
+                el.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2200);
+            }
+        }
+
+        // ==========================================
+        // ٦. ئەنیمەیشنی کانڤاس (ئەستێرە و گەڵای گوڵ و دڵی درەوشاوە)
+        // ==========================================
+        const canvas = document.getElementById('romanticCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let isCelebrationMode = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class RomanticParticle {
+            constructor(isHeart = false) {
+                this.reset(isHeart, true);
+            }
+
+            reset(isHeart = false, initial = false) {
+                this.isHeart = isHeart;
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : (this.isHeart ? canvas.height + 20 : -20);
+                this.size = this.isHeart ? (Math.random() * 8 + 7) : (Math.random() * 3.5 + 1.5);
+                this.speedY = this.isHeart ? -(Math.random() * 0.8 + 0.4) : (Math.random() * 0.7 + 0.25);
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.opacity = Math.random() * 0.55 + 0.2;
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = Math.random() * 0.03 + 0.01;
+                this.color = this.isHeart
+                    ? `rgba(244, 63, 94, ${this.opacity})`
+                    : (Math.random() > 0.3 ? `rgba(255, 228, 230, ${this.opacity})` : `rgba(251, 191, 36, ${this.opacity})`);
+            }
+
+            update() {
+                this.wobble += this.wobbleSpeed;
+                this.x += this.speedX + Math.sin(this.wobble) * 0.4;
+                this.y += this.speedY * (isCelebrationMode ? 1.8 : 1);
+
+                if (this.isHeart && this.y < -30) {
+                    this.reset(true, false);
+                } else if (!this.isHeart && this.y > canvas.height + 30) {
+                    this.reset(false, false);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.fillStyle = this.color;
+                if (this.isHeart) {
+                    // کێشانی شێوەی دڵی نەرم
+                    const s = this.size;
+                    ctx.translate(this.x, this.y);
+                    ctx.beginPath();
+                    ctx.moveTo(0, s * 0.3);
+                    ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.6, s * 0.4, 0, s * 1.4);
+                    ctx.bezierCurveTo(s * 1.6, s * 0.4, s, -s * 0.5, 0, s * 0.3);
+                    ctx.fill();
+                } else {
+                    // ئەستێرە و تۆزی زێڕینی درەوشاوە
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const starCount = window.innerWidth < 640 ? 45 : 75;
+            const heartCount = window.innerWidth < 640 ? 12 : 20;
+
+            for (let i = 0; i < starCount; i++) {
+                particles.push(new RomanticParticle(false));
+            }
+            for (let i = 0; i < heartCount; i++) {
+                particles.push(new RomanticParticle(true));
+            }
+        }
+
+        function boostCanvasCelebration() {
+            isCelebrationMode = true;
+            for (let i = 0; i < 18; i++) {
+                particles.push(new RomanticParticle(true));
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let p of particles) {
+                p.update();
+                p.draw();
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.onload = function () {
+            initParticles();
+            animateCanvas();
+        };
+    </script>
+</body>
+</html>
